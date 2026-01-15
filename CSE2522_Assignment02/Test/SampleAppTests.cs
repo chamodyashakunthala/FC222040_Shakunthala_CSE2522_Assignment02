@@ -11,7 +11,7 @@ namespace CSE2522_Assignment02.Test
     [TestFixture]
     public class SampleAppTests
     {
-        private IWebDriver driver;
+        private ChromeDriver driver; 
         private SampleAppPage page;
 
         [SetUp]
@@ -25,7 +25,7 @@ namespace CSE2522_Assignment02.Test
         public void VerificationOfPage()
         {
             page.NavigateTo();
-            Assert.IsTrue(page.AreElementsDisplayed());
+            Assert.That(page.AreElementsDisplayed(), Is.True);
         }
 
         [Test, Description("TC002_2")]
@@ -33,7 +33,7 @@ namespace CSE2522_Assignment02.Test
         {
             page.NavigateTo();
             page.Login("TestUser", "pwd");
-            Assert.AreEqual("Welcome, TestUser!", page.GetStatusText());
+            Assert.That(page.GetStatusText(), Is.EqualTo("Welcome, TestUser!"));
         }
 
         [Test, Description("TC002_3")]
@@ -41,10 +41,13 @@ namespace CSE2522_Assignment02.Test
         {
             page.NavigateTo();
             page.Login("TestUser", "wrong_pass");
-            Assert.AreEqual("Invalid username/password", page.GetStatusText());
+            Assert.That(page.GetStatusText(), Is.EqualTo("Invalid username/password"));
         }
 
         [TearDown]
-        public void Teardown() => driver.Quit();
+        public void Teardown()
+        {
+            driver?.Dispose(); 
+        }
     }
 }

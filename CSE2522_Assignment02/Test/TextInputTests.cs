@@ -33,7 +33,7 @@ namespace CSE2522_Assignment02.Test
             textInputPage.NavigateTo();
 
             
-            Assert.IsTrue(textInputPage.IsInputDisplayed(), "Text input box should be visible.");
+            Assert.That(textInputPage.IsInputDisplayed(), Is.True, "Text input box should be visible.");
 
             
             textInputPage.EnterButtonText(buttonName);
@@ -41,7 +41,7 @@ namespace CSE2522_Assignment02.Test
 
             
             string actualText = textInputPage.GetButtonText();
-            Assert.AreEqual(buttonName, actualText, "Button text did not change correctly.");
+            Assert.That(actualText, Is.EqualTo(buttonName), "Button text did not change correctly.");
         }
 
         [TearDown] 

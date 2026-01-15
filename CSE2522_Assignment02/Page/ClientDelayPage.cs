@@ -14,8 +14,8 @@ namespace CSE2522_Assignment02.Page
         public ClientDelayPage(IWebDriver driver) => this.driver = driver;
 
         
-        private By TriggerButton = By.Id("ajaxButton");
-        private By SuccessBanner = By.CssSelector(".bg-success");
+        private readonly By TriggerButton = By.Id("ajaxButton");
+        private readonly By SuccessBanner = By.CssSelector(".bg-success");
 
         public void NavigateTo() => driver.Navigate().GoToUrl("https://uitestingplayground.com/clientdelay");
 
@@ -25,7 +25,6 @@ namespace CSE2522_Assignment02.Page
 
         public string GetSuccessMessageText()
         {
-            
             WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(20));
             IWebElement banner = wait.Until(ExpectedConditions.ElementIsVisible(SuccessBanner));
             return banner.Text;

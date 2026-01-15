@@ -26,7 +26,7 @@ namespace CSE2522_Assignment02.Test
         public void TC004_1_Alerts_Verification()
         {
             alertsPage.NavigateTo();
-            NUnit.Framework.Assert.IsTrue(alertsPage.AreButtonsVisible(), "Alert buttons are not appearing.");
+            NUnit.Framework.Assert.That(alertsPage.AreButtonsVisible(), NUnit.Framework.Is.True, "Alert buttons are not appearing.");
         }
 
         [Test, Order(2)] 
@@ -36,7 +36,7 @@ namespace CSE2522_Assignment02.Test
             alertsPage.ClickAlertButton();
 
             string alertText = alertsPage.GetAlertTextAndAccept();
-            NUnit.Framework.Assert.AreEqual("Today is a working day or less likely a holiday", alertText);
+            NUnit.Framework.Assert.That(alertText, NUnit.Framework.Is.EqualTo("Today is a working day or less likely a holiday"));
         }
 
         [Test, Order(3)] 
@@ -48,13 +48,13 @@ namespace CSE2522_Assignment02.Test
             alertsPage.ClickConfirmButton();
             alertsPage.HandleConfirm(true);
             string resultOk = alertsPage.GetAlertTextAndAccept();
-            NUnit.Framework.Assert.AreEqual("Yes", resultOk);
+            NUnit.Framework.Assert.That(resultOk, NUnit.Framework.Is.EqualTo("Yes"));
 
           
             alertsPage.ClickConfirmButton();
             alertsPage.HandleConfirm(false);
             string resultCancel = alertsPage.GetAlertTextAndAccept();
-            NUnit.Framework.Assert.AreEqual("No", resultCancel);
+            NUnit.Framework.Assert.That(resultCancel, NUnit.Framework.Is.EqualTo("No"));
         }
 
         [Test, Order(4)] 
@@ -67,7 +67,7 @@ namespace CSE2522_Assignment02.Test
             alertsPage.ClickPromptButton();
             alertsPage.EnterTextAndAccept(myInput);
             string result = alertsPage.GetAlertTextAndAccept();
-            NUnit.Framework.Assert.AreEqual($"user value {myInput}", result);
+            NUnit.Framework.Assert.That(result, NUnit.Framework.Is.EqualTo($"user value {myInput}"));
         }
 
         [TearDown]

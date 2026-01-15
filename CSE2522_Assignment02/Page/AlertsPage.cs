@@ -11,9 +11,9 @@ namespace CSE2522_Assignment02.Page
         public AlertsPage(IWebDriver driver) => this.driver = driver;
 
         
-        private By AlertBtn = By.Id("alertButton");
-        private By ConfirmBtn = By.Id("confirmButton");
-        private By PromptBtn = By.Id("promptButton");
+        private readonly By AlertBtn = By.Id("alertButton");
+        private readonly By ConfirmBtn = By.Id("confirmButton");
+        private readonly By PromptBtn = By.Id("promptButton");
 
         public void NavigateTo() => driver.Navigate().GoToUrl("https://uitestingplayground.com/alerts");
 
@@ -30,9 +30,9 @@ namespace CSE2522_Assignment02.Page
         public string GetAlertTextAndAccept()
         {
             IAlert alert = driver.SwitchTo().Alert();
-            string text = alert.Text;
+            string? text = alert.Text;
             alert.Accept();
-            return text;
+            return text ?? string.Empty;
         }
 
         

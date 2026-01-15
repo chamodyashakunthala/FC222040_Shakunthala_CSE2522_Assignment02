@@ -15,8 +15,8 @@ namespace CSE2522_Assignment02.Page
             this.driver = driver;
         }
 
-        private By NewButtonNameInput = By.Id("newButtonName");
-        private By UpdatingButton = By.Id("updatingButton");
+        private readonly By NewButtonNameInput = By.Id("newButtonName");
+        private readonly By UpdatingButton = By.Id("updatingButton");
 
         
         public void NavigateTo()

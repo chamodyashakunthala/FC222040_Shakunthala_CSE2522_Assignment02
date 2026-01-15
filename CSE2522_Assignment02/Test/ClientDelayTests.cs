@@ -11,7 +11,7 @@ namespace CSE2522_Assignment02.Test
     [TestFixture]
     public class ClientDelayTests
     {
-        private IWebDriver driver;
+        private ChromeDriver driver;
         private ClientDelayPage delayPage;
 
         [SetUp]
@@ -32,7 +32,7 @@ namespace CSE2522_Assignment02.Test
             delayPage.NavigateTo();
 
             
-            NUnit.Framework.Assert.IsTrue(delayPage.IsButtonVisible(), "Button to trigger logic is not visible.");
+            NUnit.Framework.Assert.That(delayPage.IsButtonVisible(), Is.True, "Button to trigger logic is not visible.");
 
            
             delayPage.ClickTriggerButton();
@@ -42,7 +42,7 @@ namespace CSE2522_Assignment02.Test
             string actualMessage = delayPage.GetSuccessMessageText();
 
             
-            NUnit.Framework.Assert.AreEqual(expectedMessage, actualMessage, "The success banner text does not match.");
+            NUnit.Framework.Assert.That(actualMessage, Is.EqualTo(expectedMessage), "The success banner text does not match.");
         }
 
         [TearDown]

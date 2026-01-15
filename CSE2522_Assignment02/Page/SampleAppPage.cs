@@ -10,11 +10,10 @@ namespace CSE2522_Assignment02.Page
         private readonly IWebDriver driver;
         public SampleAppPage(IWebDriver driver) => this.driver = driver;
 
-        // Locators
-        private By UserNameField = By.Name("UserName");
-        private By PasswordField = By.Name("Password");
-        private By LoginButton = By.Id("login");
-        private By LoginStatus = By.Id("loginstatus");
+        private readonly By UserNameField = By.Name("UserName");
+        private readonly By PasswordField = By.Name("Password");
+        private readonly By LoginButton = By.Id("login");
+        private readonly By LoginStatus = By.Id("loginstatus");
 
         public void NavigateTo() => driver.Navigate().GoToUrl("https://uitestingplayground.com/sampleapp");
 
